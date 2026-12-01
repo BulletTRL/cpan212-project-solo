@@ -17,8 +17,8 @@ export default function PlanCard({ plan }) {
         <StarButton planId={plan.id} />
       </div>
       <p>
-        {plan.totals.calories} / {plan.calorieGoal} kcal &middot; {plan.items.length}{' '}
-        {plan.items.length === 1 ? 'food' : 'foods'}
+        {plan.totals.calories} / {plan.calorieGoal} kcal &middot; {plan.itemCount}{' '}
+        {plan.itemCount === 1 ? 'food' : 'foods'}
       </p>
       <div className="bar" aria-hidden="true">
         <div className="bar-fill" style={{ width: `${percent}%` }} />

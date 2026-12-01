@@ -7,13 +7,19 @@ async function fetchFromApi(path) {
   });
 }
 
-export async function getPlans() {
-  const res = await fetchFromApi('/api/plans');
+export async function getPlans({ q, sort, page, limit } = {}) {
+  const params = new URLSearchParams();
+  for (const [name, value] of Object.entries({ q, sort, page, limit })) {
+    if (value) {
+      params.set(name, value);
+    }
+  }
+  const res = await fetchFromApi(`/api/plans?${params}`);
   if (!res.ok) {
+    await res.text();
     throw new Error(`The API answered ${res.status} when loading meal plans`);
   }
-  const body = await res.json();
-  return body.data;
+  return res.json();
 }
 
 export async function getPlanById(id) {

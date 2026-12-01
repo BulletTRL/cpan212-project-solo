@@ -13,18 +13,23 @@ export default function StarredPage() {
   useEffect(() => {
     async function loadPlans() {
       try {
-        const res = await fetch('/api/plans');
-        if (!res.ok) {
-          throw new Error(`The API answered ${res.status}`);
+        const responses = await Promise.all(starredIds.map((id) => fetch(`/api/plans/${id}`)));
+        const found = [];
+        for (const res of responses) {
+          if (res.ok) {
+            const body = await res.json();
+            found.push({ ...body.data, itemCount: body.data.items.length });
+          } else if (res.status !== 404) {
+            throw new Error(`The API answered ${res.status}`);
+          }
         }
-        const body = await res.json();
-        setPlans(body.data);
+        setPlans(found);
       } catch (err) {
         setError(err.message);
       }
     }
     loadPlans();
-  }, []);
+  }, [starredIds]);
 
   if (error) {
     return (
@@ -44,18 +49,16 @@ export default function StarredPage() {
     );
   }
 
-  const starred = plans.filter((plan) => starredIds.includes(plan.id));
-
   return (
     <>
       <h1>Starred plans</h1>
-      {starred.length === 0 ? (
+      {plans.length === 0 ? (
         <p className="card">
           Nothing starred yet. Press Star on any plan in <Link href="/plans">your meal plans</Link>.
         </p>
       ) : (
         <ul className="plan-list">
-          {starred.map((plan) => (
+          {plans.map((plan) => (
             <li key={plan.id}>
               <PlanCard plan={plan} />
             </li>
