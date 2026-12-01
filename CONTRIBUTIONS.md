@@ -17,3 +17,17 @@
 - Item 7: CNF food search and food details with a timeout, an expiring cache and 502/504 errors
 - Items 8 and 9: api/README.md with run steps, variables, endpoint table and curl tests
 - I'm doing the project solo, so every item is mine
+
+## M3
+
+### Tyler Lewis (@BulletTRL)
+- Item 1: web/ Next.js 16 app (JavaScript, App Router, no Tailwind), npm run build passes
+- Item 2: pages for the plan list, plan detail (/plans/[id]), create and edit, linked from the header
+- Items 3 and 4: lib/plans.js server fetches with API_ORIGIN, /api rewrite in next.config.mjs, web/.env.example
+- Item 5: PlanForm for create and edit, add food form, buttons disabled while sending, API field errors shown
+- Item 6: loading, empty, not found and error states
+- Item 7: StarredPlansProvider context used on the list, detail and starred pages
+- Item 8: Canadian Nutrient File search and per 100 g values on the plan page, through the Express endpoints
+- Item 9: root README run steps and this section
+- I'm doing the project solo, so every item is mine
+
