@@ -31,3 +31,16 @@
 - Item 9: root README run steps and this section
 - I'm doing the project solo, so every item is mine
 
+## M4
+
+### Tyler Lewis (@BulletTRL)
+- Item 1: MongoDB connection in src/db.js before app.listen, exits without MONGODB_URI, sanitizeFilter on
+- Item 2: MealPlan and MealItem Mongoose models with schema validation, in-memory arrays removed, updates use returnDocument and runValidators
+- Item 3: MealItem refs MealPlan, GET /api/meal-items/:id uses populate
+- Item 4: Mongoose validation errors as 400 with field details, bad and missing ids as 404
+- Item 5: search, date filter, allowlisted sort, capped limit and page counts on GET /api/plans
+- Item 6: search box, sort links and Previous/Next on the plans page, all kept in the URL
+- Item 7: npm run seed with 30 meal plans and their items
+- Item 8: api/README.md database setup, seed command and query parameters
+- I'm doing the project solo, so every item is mine
+
