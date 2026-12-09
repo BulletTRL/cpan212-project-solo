@@ -4,6 +4,9 @@ import { MealItem } from '../models/MealItem.js';
 import { parsePlanListQuery } from '../utils/plan-list-query.js';
 import { findByIdOr404 } from '../utils/find-by-id.js';
 import { HttpError } from '../utils/http-error.js';
+import { assertOwner } from '../middleware/require-auth.js';
+
+const OWNER_FIELDS = 'name';
 
 const EDITABLE_FIELDS = ['name', 'date', 'calorieGoal', 'proteinGoal', 'notes'];
 
@@ -36,6 +39,7 @@ export async function listPlans(req, res) {
 
   const [plans, total] = await Promise.all([
     MealPlan.find(filter)
+      .populate('owner', OWNER_FIELDS)
       .sort(sort)
       .skip((page - 1) * limit)
       .limit(limit),
@@ -54,12 +58,13 @@ export async function listPlans(req, res) {
 
 export async function getPlan(req, res) {
   const plan = await findByIdOr404(MealPlan, req.params.id, 'Meal plan not found');
+  await plan.populate('owner', OWNER_FIELDS);
   const items = await MealItem.find({ plan: plan._id }).sort({ createdAt: 1 });
   res.json({ data: { ...plan.toJSON(), items, totals: addUpTotals(items) } });
 }
 
 export async function createPlan(req, res) {
-  const plan = await MealPlan.create(pickEditableFields(req.body));
+  const plan = await MealPlan.create({ ...pickEditableFields(req.body), owner: req.user._id });
   res.location(`/api/plans/${plan.id}`);
   res.status(201).json({ data: plan });
 }
@@ -70,18 +75,16 @@ export async function updatePlan(req, res) {
     throw new HttpError(400, 'Validation failed', { body: 'Send at least one field to change' });
   }
 
-  const { id } = req.params;
-  const plan = mongoose.isValidObjectId(id)
-    ? await MealPlan.findByIdAndUpdate(id, changes, { returnDocument: 'after', runValidators: true })
-    : null;
-  if (!plan) {
-    throw new HttpError(404, 'Meal plan not found');
-  }
-  res.json({ data: plan });
+  const plan = await findByIdOr404(MealPlan, req.params.id, 'Meal plan not found');
+  assertOwner(plan, req.user, 'Only the person who made this plan can change it');
+
+  const updated = await MealPlan.findByIdAndUpdate(plan._id, changes, { returnDocument: 'after', runValidators: true });
+  res.json({ data: updated });
 }
 
 export async function deletePlan(req, res) {
   const plan = await findByIdOr404(MealPlan, req.params.id, 'Meal plan not found');
+  assertOwner(plan, req.user, 'Only the person who made this plan can delete it');
   await plan.deleteOne();
   await MealItem.deleteMany({ plan: plan._id });
   res.status(204).end();

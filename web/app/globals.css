@@ -315,3 +315,19 @@ textarea {
   justify-content: center;
   margin-top: 1rem;
 }
+
+.user-menu {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  color: white;
+}
+
+.logout {
+  background: white;
+  color: var(--accent);
+  border: none;
+  border-radius: 6px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}

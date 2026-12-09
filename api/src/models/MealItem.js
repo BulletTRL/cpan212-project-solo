@@ -5,6 +5,11 @@ export const MEAL_TYPES = ['breakfast', 'lunch', 'dinner', 'snack'];
 
 const mealItemSchema = new mongoose.Schema(
   {
+    owner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
     plan: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'MealPlan',

@@ -3,6 +3,11 @@ import { toJSONOptions } from './to-json.js';
 
 const mealPlanSchema = new mongoose.Schema(
   {
+    owner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
     name: {
       type: String,
       required: [true, 'Name is required'],

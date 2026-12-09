@@ -4,6 +4,7 @@ import { MealPlan } from '../models/MealPlan.js';
 import { getFood } from '../services/cnf.service.js';
 import { findByIdOr404 } from '../utils/find-by-id.js';
 import { HttpError } from '../utils/http-error.js';
+import { assertOwner } from '../middleware/require-auth.js';
 
 function round(number) {
   return Math.round(number * 100) / 100;
@@ -32,6 +33,7 @@ export async function getMealItem(req, res) {
 
 export async function createMealItem(req, res) {
   const item = new MealItem({
+    owner: req.user._id,
     plan: req.body?.planId,
     mealType: req.body?.mealType,
     foodCode: req.body?.foodCode,
@@ -44,7 +46,8 @@ export async function createMealItem(req, res) {
   });
   await item.validate();
 
-  await findByIdOr404(MealPlan, item.plan, 'Meal plan not found');
+  const plan = await findByIdOr404(MealPlan, item.plan, 'Meal plan not found');
+  assertOwner(plan, req.user, 'Only the person who made this plan can add food to it');
 
   const food = await getFood(item.foodCode);
   if (!food) {
@@ -64,6 +67,7 @@ export async function createMealItem(req, res) {
 
 export async function updateMealItem(req, res) {
   const item = await findByIdOr404(MealItem, req.params.id, 'Meal item not found');
+  assertOwner(item, req.user, 'Only the person who added this food can change it');
 
   const changes = {};
   if (req.body?.mealType !== undefined) {
@@ -93,6 +97,7 @@ export async function updateMealItem(req, res) {
 
 export async function deleteMealItem(req, res) {
   const item = await findByIdOr404(MealItem, req.params.id, 'Meal item not found');
+  assertOwner(item, req.user, 'Only the person who added this food can remove it');
   await item.deleteOne();
   res.status(204).end();
 }
