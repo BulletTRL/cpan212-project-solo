@@ -17,7 +17,8 @@ export default function DeletePlanButton({ planId }) {
     try {
       const res = await fetch(`/api/plans/${planId}`, { method: 'DELETE' });
       if (!res.ok) {
-        setMessage(`The API answered ${res.status}`);
+        const body = await res.json();
+        setMessage(body.error?.message ?? `The API answered ${res.status}`);
         return;
       }
       router.push('/plans');

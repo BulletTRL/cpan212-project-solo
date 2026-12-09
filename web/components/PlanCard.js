@@ -12,7 +12,9 @@ export default function PlanCard({ plan }) {
           <h2>
             <Link href={`/plans/${plan.id}`}>{plan.name}</Link>
           </h2>
-          <p className="muted">{formatDate(plan.date)}</p>
+          <p className="muted">
+            {formatDate(plan.date)} &middot; by {plan.owner.name}
+          </p>
         </div>
         <StarButton planId={plan.id} />
       </div>

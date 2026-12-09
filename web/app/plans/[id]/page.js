@@ -6,6 +6,7 @@ import DeletePlanButton from '@/components/DeletePlanButton';
 import RemoveItemButton from '@/components/RemoveItemButton';
 import AddFoodForm from '@/components/AddFoodForm';
 import FoodFacts from '@/components/FoodFacts';
+import OwnerOnly from '@/components/OwnerOnly';
 import { getPlanById } from '@/lib/plans';
 import { MEAL_TYPES, formatDate, percentOf } from '@/lib/format';
 
@@ -35,14 +36,18 @@ export default async function PlanPage({ params }) {
       <div className="page-title">
         <div>
           <h1>{plan.name}</h1>
-          <p className="muted">{formatDate(plan.date)}</p>
+          <p className="muted">
+            {formatDate(plan.date)} &middot; by {plan.owner.name}
+          </p>
         </div>
         <div className="actions">
           <StarButton planId={plan.id} />
-          <Link href={`/plans/${plan.id}/edit`} className="button secondary">
-            Edit plan
-          </Link>
-          <DeletePlanButton planId={plan.id} />
+          <OwnerOnly ownerId={plan.owner.id}>
+            <Link href={`/plans/${plan.id}/edit`} className="button secondary">
+              Edit plan
+            </Link>
+            <DeletePlanButton planId={plan.id} />
+          </OwnerOnly>
         </div>
       </div>
 
@@ -73,7 +78,7 @@ export default async function PlanPage({ params }) {
 
       <section className="card">
         <h2>Meals</h2>
-        {plan.items.length === 0 && <p>No foods in this plan yet. Add one below.</p>}
+        {plan.items.length === 0 && <p>No foods in this plan yet.</p>}
         {MEAL_TYPES.map((mealType) => {
           const items = plan.items.filter((item) => item.mealType === mealType);
           if (items.length === 0) {
@@ -93,7 +98,9 @@ export default async function PlanPage({ params }) {
                         {item.carbs} g &middot; F {item.fat} g
                       </span>
                     </div>
-                    <RemoveItemButton itemId={item.id} />
+                    <OwnerOnly ownerId={plan.owner.id}>
+                      <RemoveItemButton itemId={item.id} />
+                    </OwnerOnly>
                   </li>
                 ))}
               </ul>
@@ -102,7 +109,9 @@ export default async function PlanPage({ params }) {
         })}
       </section>
 
-      <AddFoodForm planId={plan.id} />
+      <OwnerOnly ownerId={plan.owner.id}>
+        <AddFoodForm planId={plan.id} />
+      </OwnerOnly>
 
       <section className="card">
         <h2>Per 100 g, from the Canadian Nutrient File</h2>
