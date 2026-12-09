@@ -44,3 +44,16 @@
 - Item 8: api/README.md database setup, seed command and query parameters
 - I'm doing the project solo, so every item is mine
 
+
+## M5
+
+### Tyler Lewis (@BulletTRL)
+- Item 1: User model with a unique email, bcryptjs password hash, 8 to 72 character rule, hash left out of every response
+- Item 2: register, login, logout and me routes, same 401 message for a wrong email or password
+- Item 3: express-session with connect-mongo, httpOnly and sameSite lax cookie (secure in production), new session id on register and login, server stops without SESSION_SECRET
+- Items 4 and 5: requireAuth on every create, update and delete route, owner saved on plans and meal items, 403 for anyone else
+- Item 6: login and register pages with the API errors, header with the signed in user and a logout button, proxy.js sends signed out users to login from the create and edit pages, edit and delete buttons only on your own plans
+- Items 7 and 8: helmet and express-rate-limit (limit 10 per 15 minutes) on register and login
+- Item 9: .env.example files with fake values only, no secrets in the repo
+- Item 10: auth curl tests with a cookie jar, new variables and demo accounts in api/README.md, and this section
+- I'm doing the project solo, so every item is mine
