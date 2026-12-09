@@ -2,6 +2,13 @@ import mongoose from 'mongoose';
 import { connectDb } from '../src/db.js';
 import { MealPlan } from '../src/models/MealPlan.js';
 import { MealItem } from '../src/models/MealItem.js';
+import { User } from '../src/models/User.js';
+import { hashPassword } from '../src/services/auth.service.js';
+
+const seedUsers = [
+  { name: 'Jordan Patel', email: 'jordan@example.com', password: 'plateplan-demo-jordan' },
+  { name: 'Riley Chen', email: 'riley@example.com', password: 'plateplan-demo-riley' },
+];
 
 const foods = [
   { code: 1414, name: 'Cereal, hot, oats, instant: regular, prepared', calories: 77, protein: 2.6, carbs: 13.54, fat: 1.34 },
@@ -52,6 +59,7 @@ function buildItems(plan, day) {
     for (const [code, grams] of entries) {
       const food = foods.find((f) => f.code === code);
       items.push({
+        owner: plan.owner,
         plan: plan._id,
         mealType,
         foodCode: food.code,
@@ -69,13 +77,23 @@ function buildItems(plan, day) {
 
 await connectDb();
 
+await Promise.all([User.syncIndexes(), MealPlan.syncIndexes(), MealItem.syncIndexes()]);
+
 await MealItem.deleteMany({});
 await MealPlan.deleteMany({});
+await User.deleteMany({});
+
+const users = await User.insertMany(
+  await Promise.all(
+    seedUsers.map(async ({ name, email, password }) => ({ name, email, passwordHash: await hashPassword(password) })),
+  ),
+);
 
 const plans = [];
 for (let i = 0; i < 30; i++) {
   const date = new Date(Date.UTC(2026, 10, 15 + i)).toISOString().slice(0, 10);
   plans.push({
+    owner: users[i % 2]._id,
     name: `${planNames[i % planNames.length]}${i >= planNames.length ? ' 2' : ''}`,
     date,
     calorieGoal: 1800 + (i % 7) * 200,
@@ -93,5 +111,5 @@ savedPlans.forEach((plan, index) => {
 });
 const savedItems = await MealItem.insertMany(items);
 
-console.log(`Seeded ${savedPlans.length} meal plans and ${savedItems.length} meal items`);
+console.log(`Seeded ${users.length} users, ${savedPlans.length} meal plans and ${savedItems.length} meal items`);
 await mongoose.disconnect();
