@@ -57,3 +57,15 @@
 - Item 9: .env.example files with fake values only, no secrets in the repo
 - Item 10: auth curl tests with a cookie jar, new variables and demo accounts in api/README.md, and this section
 - I'm doing the project solo, so every item is mine
+
+## M6
+
+### Tyler Lewis (@BulletTRL)
+- Item 1: API on Render from render.yaml (free plan, Oregon), MONGODB_URI and SESSION_SECRET set in the Render dashboard, trust proxy from TRUST_PROXY=1, secure session cookie in production, Node pinned to 24.x, health check that includes the database, clean shutdown
+- Item 2: Atlas free cluster with its own plateplan_app user (readWrite on plateplan only), 0.0.0.0/0 network access explained in the README, sample data loaded with npm run seed
+- Item 3: web app on Vercel Hobby with the root folder set to web and API_ORIGIN set to the Render URL, build fails without API_ORIGIN
+- Item 4: register, login, create, edit, delete, owner checks, filter, sort, paging, CNF data and logout checked on the live site
+- Items 5 and 6: test account and README with live URLs, run steps, environment variables, screenshots and known problems
+- Item 7: presentation video
+- Item 11: calorie breakdown chart on the meal plan page (Beyond the checklist)
+- I'm doing the project solo, so every item is mine
