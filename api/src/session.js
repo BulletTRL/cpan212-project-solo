@@ -18,11 +18,13 @@ export const sessionCookieOptions = {
   secure: process.env.NODE_ENV === 'production',
 };
 
+export const sessionStore = MongoStore.create({ mongoUrl, collectionName: 'sessions' });
+
 export const sessionMiddleware = session({
   name: SESSION_COOKIE_NAME,
   secret,
   resave: false,
   saveUninitialized: false,
-  store: MongoStore.create({ mongoUrl, collectionName: 'sessions' }),
+  store: sessionStore,
   cookie: { ...sessionCookieOptions, maxAge: SEVEN_DAYS_MS },
 });

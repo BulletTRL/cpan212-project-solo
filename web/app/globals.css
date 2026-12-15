@@ -331,3 +331,78 @@ textarea {
   padding: 0.35rem 0.8rem;
   cursor: pointer;
 }
+
+.chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.donut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.donut svg {
+  width: 140px;
+  height: 140px;
+  transform: rotate(-90deg);
+}
+
+.donut-track,
+.donut-slice {
+  fill: none;
+  stroke-width: 22;
+}
+
+.donut-track {
+  stroke: var(--surface);
+}
+
+.donut-slice.protein,
+.swatch.protein {
+  stroke: var(--protein);
+  background: var(--protein);
+}
+
+.donut-slice.carbs,
+.swatch.carbs {
+  stroke: var(--accent);
+  background: var(--accent);
+}
+
+.donut-slice.fat,
+.swatch.fat {
+  stroke: #2f8f83;
+  background: #2f8f83;
+}
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.4rem;
+  border-radius: 2px;
+}
+
+.meal-bar {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 5rem;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.4rem;
+  text-transform: capitalize;
+}
+
+.meal-bar .bar {
+  margin: 0;
+}

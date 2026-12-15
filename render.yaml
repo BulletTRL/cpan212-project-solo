@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: plateplan-api
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: api
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CNF_API_BASE_URL
+        value: https://food-nutrition.canada.ca/api/canadian-nutrient-file
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
