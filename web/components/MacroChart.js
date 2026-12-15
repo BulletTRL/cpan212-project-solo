@@ -28,7 +28,7 @@ export default function MacroChart({ totals, items }) {
     calories: items
       .filter((item) => item.mealType === mealType)
       .reduce((sum, item) => sum + item.calories, 0),
-  }));
+  })).map((meal) => ({ ...meal, calories: Math.round(meal.calories) }));
   const biggestMeal = Math.max(...mealCalories.map((meal) => meal.calories), 1);
 
   return (
@@ -59,10 +59,10 @@ export default function MacroChart({ totals, items }) {
       </div>
 
       <div className="meal-bars">
-        <h3>Calories by meal</h3>
+        <h3 className="chart-title">Calories by meal</h3>
         {mealCalories.map((meal) => (
           <div key={meal.mealType} className="meal-bar">
-            <span>{meal.mealType}</span>
+            <span className="meal-name">{meal.mealType}</span>
             <div className="bar">
               <div className="bar-fill" style={{ width: `${Math.round((meal.calories / biggestMeal) * 100)}%` }} />
             </div>

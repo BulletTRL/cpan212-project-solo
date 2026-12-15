@@ -400,7 +400,14 @@ textarea {
   gap: 0.5rem;
   align-items: center;
   margin-bottom: 0.4rem;
+}
+
+.meal-name {
   text-transform: capitalize;
+}
+
+.chart-title {
+  text-transform: none;
 }
 
 .meal-bar .bar {

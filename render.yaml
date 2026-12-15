@@ -3,7 +3,7 @@ services:
     name: plateplan-api
     runtime: node
     plan: free
-    region: virginia
+    region: oregon
     rootDir: api
     buildCommand: npm ci
     startCommand: npm start
