@@ -6,6 +6,7 @@ import DeletePlanButton from '@/components/DeletePlanButton';
 import RemoveItemButton from '@/components/RemoveItemButton';
 import AddFoodForm from '@/components/AddFoodForm';
 import FoodFacts from '@/components/FoodFacts';
+import MacroChart from '@/components/MacroChart';
 import OwnerOnly from '@/components/OwnerOnly';
 import { getPlanById } from '@/lib/plans';
 import { MEAL_TYPES, formatDate, percentOf } from '@/lib/format';
@@ -74,6 +75,11 @@ export default async function PlanPage({ params }) {
         <p className="muted">
           Carbs {plan.totals.carbs} g &middot; Fat {plan.totals.fat} g
         </p>
+      </section>
+
+      <section className="card">
+        <h2>Where the calories come from</h2>
+        <MacroChart totals={plan.totals} items={plan.items} />
       </section>
 
       <section className="card">
